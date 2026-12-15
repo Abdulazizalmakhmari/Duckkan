@@ -1,13 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-
 namespace Application.Dukkan.DTOS;
 
 public record ProductDto(
     int Id,
     string Name,
-    string Description,
+    string? Description,
     decimal Price,
     int StockQuantity,
     string CategoryName
@@ -15,7 +14,7 @@ public record ProductDto(
 
 public record CreateProductDto(
     string Name,
-    string Description,
+    string? Description,
     decimal Price,
     int StockQuantity,
     int CategoryId
@@ -23,9 +22,8 @@ public record CreateProductDto(
 
 public record UpdateProductDto(
     string Name,
-    string Description,
+    string? Description,
     decimal Price,
     int StockQuantity,
     int CategoryId
 );
-

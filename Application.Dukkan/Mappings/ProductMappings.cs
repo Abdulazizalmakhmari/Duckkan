@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Text;
 using Application.Dukkan.DTOS;
 using Domain.Dukkan.Modeles.ProductModeles;
-
 namespace Application.Dukkan.Mappings;
 
 public static class ProductMappings
