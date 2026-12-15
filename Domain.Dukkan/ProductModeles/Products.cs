@@ -1,25 +1,19 @@
-﻿using Domain.Dukkan.Modeles;
+﻿using System.Collections.Generic;
 using Domain.Dukkan.Modeles.OrderModeles;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Text;
 
-namespace Domain.Dukkan.ProductModeles
+namespace Domain.Dukkan.Modeles.ProductModeles
 {
-    public class Products :Baseclass
+    public class Products : Baseclass
     {
-        public string Name { get; set; } 
+        public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }
         public decimal Price { get; set; }
         public int StockQuantity { get; set; }
 
         public int CategoryId { get; set; }
-
-        [ForeignKey(nameof(CategoryId))]
         public Category Category { get; set; } = null!;
 
-        public ICollection<Order> Order { get; set; }
-= new List<Order>();
+        public ICollection<OrderItems> OrderItems { get; set; }
+            = new List<OrderItems>();
     }
 }
