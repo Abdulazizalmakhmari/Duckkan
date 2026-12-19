@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
+﻿using Application.Dukkan.Common;
 using Application.Dukkan.DTOS;
 
 namespace Application.Dukkan.Interfaces;
@@ -17,4 +14,7 @@ public interface IProductService
     Task<bool> UpdateAsync(int id, UpdateProductDto dto);
 
     Task<bool> DeleteAsync(int id);
+
+    Task<PagedResult<ProductDto>> GetPagedAsync(
+        PaginationParams p);
 }

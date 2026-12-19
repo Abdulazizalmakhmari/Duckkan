@@ -2,11 +2,13 @@ using Domain.Dukkan.Modeles.OrderModeles;
 using Domain.Dukkan.Modeles.PaymentModeles;
 using Domain.Dukkan.Modeles.ProductModeles;
 using Domain.Dukkan.Modeles.Users;
+using Infastructure.Dukkan.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infastructure.Dukkan.Data;
 
-public class ApplicationDbContext : DbContext
+public class ApplicationDbContext : IdentityDbContext<AppUser>
 {
     public ApplicationDbContext(
         DbContextOptions<ApplicationDbContext> options)

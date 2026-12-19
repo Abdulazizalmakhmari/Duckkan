@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Application.Dukkan.Common;
 using Application.Dukkan.DTOS;
 using Application.Dukkan.Interfaces;
 using Application.Dukkan.Mappings;
@@ -19,9 +17,9 @@ public class ProductService : IProductService
 
     public async Task<IReadOnlyList<ProductDto>> GetAllAsync()
     {
-        var list = await _products.GetAllAsync();
+        var products = await _products.GetAllAsync();
 
-        return list.Select(p => p.ToDto()).ToList();
+        return products.Select(p => p.ToDto()).ToList();
     }
 
     public async Task<ProductDto?> GetByIdAsync(int id)
@@ -31,8 +29,13 @@ public class ProductService : IProductService
         return product?.ToDto();
     }
 
-    public async Task<ProductDto> CreateAsync(CreateProductDto dto)
+    public async Task<ProductDto> CreateAsync(
+        CreateProductDto dto)
     {
+        if (dto.Price <= 0)
+            throw new ArgumentException(
+                "Price must be greater than zero.");
+
         var product = new Products
         {
             Name = dto.Name,
@@ -58,6 +61,10 @@ public class ProductService : IProductService
         if (product is null)
             return false;
 
+        if (dto.Price <= 0)
+            throw new ArgumentException(
+                "Price must be greater than zero.");
+
         product.Name = dto.Name;
         product.Description = dto.Description;
         product.Price = dto.Price;
@@ -65,7 +72,6 @@ public class ProductService : IProductService
         product.CategoryId = dto.CategoryId;
 
         _products.Update(product);
-
         await _products.SaveChangesAsync();
 
         return true;
@@ -79,9 +85,22 @@ public class ProductService : IProductService
             return false;
 
         _products.Delete(product);
-
         await _products.SaveChangesAsync();
 
         return true;
+    }
+
+    public async Task<PagedResult<ProductDto>> GetPagedAsync(
+        PaginationParams p)
+    {
+        var page = await _products.GetPagedAsync(p);
+
+        return new PagedResult<ProductDto>
+        {
+            Items = page.Items.Select(x => x.ToDto()).ToList(),
+            TotalCount = page.TotalCount,
+            PageNumber = page.PageNumber,
+            PageSize = page.PageSize
+        };
     }
 }

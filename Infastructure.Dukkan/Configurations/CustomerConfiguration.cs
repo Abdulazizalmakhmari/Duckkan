@@ -4,8 +4,9 @@ using System.Text;
 using Domain.Dukkan.Modeles.Users;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Infastructure.Dukkan.Identity;
 
-namespace Infastructure.Dukkan.Configurations;
+namespace Infastructure.Dukkan.Data.Configurations;
 
 public class CustomerConfiguration
     : IEntityTypeConfiguration<Customer>
@@ -22,5 +23,9 @@ public class CustomerConfiguration
 
         builder.HasIndex(c => c.Email)
             .IsUnique();
+
+        builder.HasOne<AppUser>()
+            .WithOne()
+            .HasForeignKey<Customer>(c => c.UserId);
     }
 }

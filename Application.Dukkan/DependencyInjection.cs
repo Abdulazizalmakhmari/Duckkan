@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Application.Dukkan.Interfaces;
+﻿using Application.Dukkan.Interfaces;
 using Application.Dukkan.Services;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -14,7 +11,12 @@ public static class DependencyInjection
     {
         services.AddScoped<IProductService, ProductService>();
 
+        services.AddScoped<ICategoryService, CategoryService>();
+
+        services.AddScoped<ICustomerService, CustomerService>();
+
+        services.AddScoped<IOrderService, OrderService>();
+
         return services;
     }
 }
-

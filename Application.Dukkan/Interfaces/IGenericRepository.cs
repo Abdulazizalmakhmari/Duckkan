@@ -5,7 +5,7 @@ using Domain.Dukkan.Modeles;
 
 namespace Application.Dukkan.Interfaces;
 
-public interface IRepository<T> where T : Baseclass
+public interface IGenericRepository<T> where T : Baseclass
 {
     Task<IReadOnlyList<T>> GetAllAsync();
 
