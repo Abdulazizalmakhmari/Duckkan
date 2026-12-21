@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Application.Dukkan.Specifications;
 using Domain.Dukkan.Modeles;
 
 namespace Application.Dukkan.Interfaces;
@@ -18,4 +16,8 @@ public interface IGenericRepository<T> where T : Baseclass
     void Delete(T entity);
 
     Task<int> SaveChangesAsync();
+
+    Task<(List<T> Items, int TotalCount)>
+        GetBySpecificationAsync(
+            ISpecification<T> specification);
 }

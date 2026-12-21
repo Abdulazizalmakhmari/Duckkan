@@ -1,5 +1,6 @@
 ﻿using Application.Dukkan.Common;
 using Application.Dukkan.Interfaces;
+using Application.Dukkan.Specifications;
 using Domain.Dukkan.Modeles.ProductModeles;
 using Infastructure.Dukkan.Data;
 using Microsoft.EntityFrameworkCore;
@@ -29,33 +30,15 @@ public class ProductRepository
     public async Task<PagedResult<Products>> GetPagedAsync(
         PaginationParams p)
     {
-        IQueryable<Products> query = _set
-            .AsNoTracking()
-            .Include(x => x.Category);
+        var specification = new ProductSpecification(p);
 
-        if (!string.IsNullOrWhiteSpace(p.Search))
-        {
-            query = query.Where(x =>
-                x.Name.Contains(p.Search));
-        }
-
-        var total = await query.CountAsync();
-
-        var offset = (long)(p.PageNumber - 1) * p.PageSize;
-
-        var items = offset >= total
-            ? new List<Products>()
-            : await query
-                .OrderBy(x => x.Name)
-                .ThenBy(x => x.Id)
-                .Skip((int)offset)
-                .Take(p.PageSize)
-                .ToListAsync();
+        var result = await base
+            .GetBySpecificationAsync(specification);
 
         return new PagedResult<Products>
         {
-            Items = items,
-            TotalCount = total,
+            Items = result.Items,
+            TotalCount = result.TotalCount,
             PageNumber = p.PageNumber,
             PageSize = p.PageSize
         };
