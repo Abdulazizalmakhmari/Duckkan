@@ -19,6 +19,18 @@ builder.Services.AddInfrastructure(
     builder.Configuration.GetConnectionString(
         "DefaultConnection")!);
 
+// CORS Configuration
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AngularPolicy", policy =>
+    {
+        policy.WithOrigins("http://localhost:4200")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+
+// JWT Configuration
 var jwt = builder.Configuration
     .GetSection("Jwt")
     .Get<JwtSettings>()
@@ -90,11 +102,15 @@ await AdminSeeder.SeedAsync(
 
 app.UseHttpsRedirection();
 
+app.UseRouting();
+
+// Enable CORS
+app.UseCors("AngularPolicy");
+
 app.UseAuthentication();
 
 app.UseAuthorization();
 
-app.MapControllers();
 app.MapControllers();
 
 app.MapGet("/test", () => "Dukkan API is running");

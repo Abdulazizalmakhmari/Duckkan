@@ -1,0 +1,41 @@
+﻿<div class="categories-container">
+
+  <h1>Categories</h1>
+
+  <button (click)="loadCategories()">Refresh</button>
+
+  @if (loading()) {
+    <p>Loading categories...</p>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (!loading() && !error()) {
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (category of categories(); track category.id) {
+          <tr>
+            <td>{{ category.id }}</td>
+            <td>{{ category.name }}</td>
+            <td>{{ category.description ?? '-' }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="3">No categories found</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+
+</div>

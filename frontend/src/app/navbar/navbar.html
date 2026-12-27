@@ -1,0 +1,33 @@
+﻿<nav class="navbar">
+
+  <a class="brand" routerLink="/">
+    Dukkan Store
+  </a>
+
+  <div class="nav-links">
+
+    <a routerLink="/"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{ exact: true }">
+      Home
+    </a>
+
+    <a routerLink="/categories" routerLinkActive="active">
+      Categories
+    </a>
+
+    <a routerLink="/products" routerLinkActive="active">
+      Products
+    </a>
+
+    <span>Orders</span>
+
+    <a routerLink="/cart" routerLinkActive="active">
+      <i class="bi bi-cart3"></i> Cart
+    </a>
+
+    <span>Login</span>
+
+  </div>
+
+</nav>

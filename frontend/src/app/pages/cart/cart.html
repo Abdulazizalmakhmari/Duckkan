@@ -1,0 +1,16 @@
+﻿<div class="main">
+
+  <p>cart : {{ cart() }}</p>
+
+  <small>stock : {{ stock() }}</small>
+
+  <button
+    class="btn btn-primary"
+    (click)="addtocart()"
+    [disabled]="this.stock() < 1">
+    addtoCart
+  </button>
+
+  <!-- Control flow: @if, @for -->
+
+</div>
