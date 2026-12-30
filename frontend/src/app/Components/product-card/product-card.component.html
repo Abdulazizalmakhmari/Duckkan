@@ -1,50 +1,7 @@
-﻿<div class="container py-4">
+﻿<p>product-card</p>
 
-  <button type="button"
-          class="btn btn-primary position-relative mb-4">
-    Cart
+<h3>{{ product.title }}</h3>
 
-    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-      {{ cart() }}
-    </span>
+<p>{{ product.price }}</p>
 
-  </button>
-
-  <div class="row g-4">
-
-    @for (product of products(); track product.id) {
-
-      <div class="col-md-4">
-
-        <div class="card h-100">
-
-          <div class="card-body">
-
-            <h5 class="card-title">
-              {{ product.name }}
-            </h5>
-
-            <h6 class="card-subtitle mb-2 text-body-secondary">
-              Stock: {{ product.stock }}
-            </h6>
-
-            <p class="card-text">
-              Price: {{ product.price }} OMR
-            </p>
-
-            <button class="btn btn-primary"
-                    (click)="addtocart()">
-              addtocart
-            </button>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    }
-
-  </div>
-
-</div>
+<button (click)="addToCart()">add to cart</button>

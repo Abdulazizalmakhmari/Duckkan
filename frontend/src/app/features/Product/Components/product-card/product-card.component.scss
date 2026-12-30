@@ -1,0 +1,48 @@
+﻿
+:host {
+    display: inline-block;
+    vertical-align: top;
+    width: 320px;
+    max-width: 100%;
+    padding: 24px;
+    margin: 10px 15px 15px 0;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #0000000a;
+    box-sizing: border-box;
+}
+
+h2, h3 {
+    font-size: 22px;
+    color: #172b4d;
+    margin-bottom: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #172b4d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background: #29466f;
+}
+
+button:disabled {
+    background: #aaaaaa;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    :host {
+        width: 100%;
+        margin-right: 0;
+    }
+}
+

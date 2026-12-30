@@ -1,7 +1,8 @@
-﻿<app-navbar />
+﻿<h2>Dukkan Shop</h2>
 
-<main>
-  <router-outlet />
-</main>
+<nav class="nav bg-light p-3">
+  <a class="nav-link" routerLink="/products">Products</a>
+  <a class="nav-link" routerLink="/cart">Cart</a>
+</nav>
 
-<app-footer />
+<router-outlet />

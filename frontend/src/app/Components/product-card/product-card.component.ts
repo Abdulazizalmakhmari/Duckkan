@@ -1,24 +1,23 @@
-﻿import { Component, signal } from '@angular/core';
-import { Product } from '../../Models/product';
+﻿import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Product } from '../../Models/product.model';
 
 @Component({
   imports: [],
   selector: 'app-product-card',
   styleUrl: './product-card.component.css',
-  templateUrl: './product-card.component.html',
+  templateUrl: './product-card.component.html'
 })
 export class ProductCardComponent {
 
-  cart = signal(0);
+  // Normal way
+  @Input({ required: true }) product!: Product;
 
-  products = signal<Product[]>([
-    { id: 2, name: 'Omani dates', price: 2.75, stock: 0 },
-    { id: 1, name: 'Cardamom coffee', price: 4.5, stock: 15 },
-    { id: 3, name: 'Saffron tea', price: 3.2, stock: 10 }
-  ]);
+  @Output() added = new EventEmitter<Product>();
 
-  addtocart() {
-    this.cart.update((c) => c + 1);
+  // Signal way
+  // product = input.required<Product>();
+
+  addToCart() {
+    this.added.emit(this.product);
   }
-
 }

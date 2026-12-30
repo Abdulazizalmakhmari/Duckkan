@@ -1,0 +1,9 @@
+﻿<h3>Cart: {{ cartcount }}</h3>
+
+<app-product-card
+  [product]="coffee"
+  (added)="onAdded($event)" />
+
+<app-product-card
+  [product]="dates"
+  (added)="onAdded($event)" />
